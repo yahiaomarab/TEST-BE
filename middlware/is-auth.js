@@ -10,7 +10,7 @@ module.exports = (req  , res , next) => {
     const token = req.get('Authorization').split(' ')[1]
 
     try {
-        decodeToken = jwt.verify(token , 'MohamedYossryFaxil');
+        decodeToken = jwt.verify(token , process.env.JWT_SECRET);
         req['userData'] = decodeToken
     }catch(err) {
         err.statusCode = 500;

@@ -37,8 +37,8 @@ Copy `.env.example` to `.env` (never commit `.env`) and set:
 - `MONGO_URL` — MongoDB connection string
 - `JWT_SECRET` — secret used to sign/verify JWTs (required; previously a hard-coded literal, removed 2026-12-31 — rotate it, the old value remains in git history)
 
-> **Security note (2026-12-31):** A hard-coded JWT secret was removed from `controller/auth.js` and `middlware/is-auth.js` and replaced with `process.env.JWT_SECRET`. The old secret, and an earlier MongoDB connection string/JWT secret in a since-deleted `readme.txt`, remain in git history — both must be rotated; deleting files does not purge history. No MongoDB URI or other hard-coded secret was found in the current tree in this check. The API was not run in this pass (no database/credentials used).
+> **Security note (2026-12-31):** A hard-coded JWT secret was removed from `controller/auth.js` and `middlware/is-auth.js` and replaced with `process.env.JWT_SECRET`. The old secret, and an earlier MongoDB connection string/JWT secret in a since-deleted `readme.txt`, remain in git history — both must be rotated; deleting files does not purge history. No MongoDB URI or other hard-coded secret was found in the current tree in this check. Verified 2026-12-31: `npm install` succeeds and `node --check` passes on all JS files; the server only starts listening after a MongoDB connection, and no database was available in the polish environment, so it was not run end-to-end.
 
 ---
 
-**Author:** [Yahia Omar](https://github.com/yahiaomarab) — Flutter & Applied AI Engineer
+**Author:** [Yahia Omar](https://github.com/yahiaomarab) — Flutter & Applied AI Engineer · [LinkedIn](https://www.linkedin.com/in/yahia-omar-019b70238/)
